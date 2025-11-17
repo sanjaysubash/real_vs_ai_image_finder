@@ -1,0 +1,1 @@
+"""Copilot Header: tests package initializer for real-vs-ai project."""

@@ -1,0 +1,24 @@
+# Copilot Note: Git ignore file for real-vs-ai project.
+# Python / virtual env
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+venv/
+.env*/
+
+# Mac / OS artifacts
+.DS_Store
+
+# Data & models (can be regenerated)
+dataset/
+saved_models/
+*.h5
+*.keras
+
+# Logs
+logs/
+
+# Misc
+.ipynb_checkpoints/
