@@ -28,6 +28,32 @@ from explainability import find_last_conv_layer, make_gradcam_heatmap, overlay_h
 from utils import read_image_bytes
 
 st.set_page_config(page_title="Real vs AI Image Detector", layout="centered")
+st.markdown("""
+    <style>
+    .big-pred {
+        font-size: 2.2em;
+        font-weight: bold;
+        padding: 0.3em 0.7em;
+        border-radius: 0.5em;
+        display: inline-block;
+        margin-bottom: 0.5em;
+    }
+    .ai {
+        background: linear-gradient(90deg, #ff5858 0%, #f09819 100%);
+        color: white;
+    }
+    .real {
+        background: linear-gradient(90deg, #43cea2 0%, #185a9d 100%);
+        color: white;
+    }
+    .heatmap-caption {
+        font-size: 1.1em;
+        color: #555;
+        margin-top: 0.2em;
+    }
+    </style>
+""", unsafe_allow_html=True)
+
 st.title("🔍 Real vs AI Image Detector")
 st.write("Upload an image to classify whether it is a real photograph or AI-generated.")
 
@@ -46,7 +72,11 @@ if uploaded:
 
     with st.spinner("Predicting..."):
         result = predict_image_bytes(bytes_data)
-    st.success(f"Prediction: {result['label']} (confidence {result['confidence']:.4f})")
+    label = result['label']
+    conf = result['confidence']
+    label_class = "ai" if label.lower() == "ai" else "real"
+    st.markdown(f'<div class="big-pred {label_class}">{label.upper()}</div>', unsafe_allow_html=True)
+    st.caption(f"Confidence: {conf:.2%}")
     st.json(result)
 
     # Grad-CAM
@@ -56,8 +86,9 @@ if uploaded:
         heatmap = make_gradcam_heatmap(arr, model, last_conv)
         original = np.array(img.resize((224, 224)))
         overlay = overlay_heatmap(original, heatmap)
-        st.subheader("Grad-CAM Overlay")
-        st.image(Image.fromarray(overlay), caption="Grad-CAM", use_column_width=True)
+        st.subheader("Grad-CAM Heatmap Overlay")
+        st.image(Image.fromarray(overlay), caption="Model Attention (Grad-CAM)", use_column_width=True)
+        st.markdown('<div class="heatmap-caption">Red/yellow = regions most important for this prediction.</div>', unsafe_allow_html=True)
     except Exception as e:
         st.error(f"Grad-CAM failed: {e}")
 

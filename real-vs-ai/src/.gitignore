@@ -1,0 +1,29 @@
+# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Model files
+saved_models/
+*.h5
+*.keras
+
+# Dataset
+dataset/
+
+# Streamlit cache
+.streamlit/
+
+# Mac OS junk files
+.DS_Store
+
+# VS Code
+.vscode/
+
+# Build artifacts
+*.pkl
+*.pickle
+*.joblib
